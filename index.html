@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LogicLabs v2.0 — 6 Módulos Canvas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500;700&display=swap');
+  
+  *{box-sizing:border-box;margin:0;padding:0}
+  
+  :root {
+    --primary: #00ffaa;
+    --secondary: #00bcff;
+    --accent: #f0abfc;
+    --bg: #05070a;
+    --card-bg: #0d1117;
+    --border: #1f2937;
+    --text-dim: #6b7280;
+  }
+
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg);
+    color: #e5e7eb;
+    line-height: 1.6;
+  }
+
+  header {
+    padding: 50px 20px 30px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+  }
+
+  h1 span { color: var(--primary); text-shadow: 0 0 10px rgba(0, 255, 170, 0.3); }
+
+  .status-bar {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--primary);
+    border-radius: 50%;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    background: #111827;
+  }
+
+  canvas {
+    width: 100%;
+    height: 160px;
+    background: #000;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-content { padding: 18px; }
+
+  .tag {
+    font-size: 0.6rem;
+    background: rgba(0, 255, 170, 0.1);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  h3 { font-size: 1rem; margin-bottom: 5px; color: #fff; }
+  p { font-size: 0.75rem; color: var(--text-dim); }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    font-size: 0.7rem;
+    color: #444;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Logic<span>Labs</span>.io</h1>
+  <p style="color:var(--text-dim); font-size: 0.8rem;">Visualización de Algoritmos Avanzados</p>
+</header>
+
+<div class="status-bar">
+  <div class="dot"></div> 
+  <span>6 MÓDULOS CARGADOS // READY_STATE_OK</span>
+</div>
+
+<div class="grid">
+  <!-- Módulo 1 -->
+  <a href="#" class="card">
+    <canvas id="c1"></canvas>
+    <div class="card-content">
+      <span class="tag">Sorting</span>
+      <h3>Bubble Sort</h3>
+      <p>Representación visual de intercambio de valores.</p>
+    </div>
+  </a>
+
+  <!-- Módulo 2 -->
+  <a href="#" class="card">
+    <canvas id="c2"></canvas>
+    <div class="card-content">
+      <span class="tag">Recursion</span>
+      <h3>Árbol Fractal</h3>
+      <p>Crecimiento recursivo mediante ángulos y profundidad.</p>
+    </div>
+  </a>
+
+  <!-- Módulo 3 -->
+  <a href="#" class="card">
+    <canvas id="c3"></canvas>
+    <div class="card-content">
+      <span class="tag">Physics</span>
+      <h3>Sistema de Partículas</h3>
+      <p>Simulación de gravedad y colisión simple en 2D.</p>
+    </div>
+  </a>
+
+  <!-- Módulo 4 -->
+  <a href="#" class="card">
+    <canvas id="c4"></canvas>
+    <div class="card-content">
+      <span class="tag">Neural</span>
+      <h3>Red Neuronal</h3>
+      <p>Visualización de capas y pesos de sinapsis.</p>
+    </div>
+  </a>
+
+  <!-- Módulo 5 -->
+  <a href="#" class="card">
+    <canvas id="c5"></canvas>
+    <div class="card-content">
+      <span class="tag">Procedural</span>
+      <h3>Perlin Noise</h3>
+      <p>Generación de terrenos mediante ruido coherente.</p>
+    </div>
+  </a>
+
+  <!-- Módulo 6 -->
+  <a href="#" class="card">
+    <canvas id="c6"></canvas>
+    <div class="card-content">
+      <span class="tag">Cyber</span>
+      <h3>Matrix Stream</h3>
+      <p>Manipulación de buffers de texto y opacidad.</p>
+    </div>
+  </a>
+</div>
+
+<footer>
+  PROYECTO DESARROLLO DE APLICACIONES MULTIPLATAFORMA · 2026
+</footer>
+
+<script>
+  const setup = (id) => {
+    const c = document.getElementById(id);
+    const ctx = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    c.width = c.offsetWidth * dpr;
+    c.height = c.offsetHeight * dpr;
+    ctx.scale(dpr, dpr);
+    return { ctx, w: c.offsetWidth, h: c.offsetHeight };
+  };
+
+  // 1. Bubble Sort
+  (() => {
+    const {ctx, w, h} = setup('c1');
+    for(let i=0; i<30; i++) {
+      ctx.fillStyle = i % 5 === 0 ? '#00ffaa' : '#1f2937';
+      const bh = Math.random() * (h - 20);
+      ctx.fillRect(i * (w/30), h - bh, (w/30)-2, bh);
+    }
+  })();
+
+  // 2. Árbol Fractal
+  (() => {
+    const {ctx, w, h} = setup('c2');
+    const draw = (x, y, len, angle) => {
+      ctx.beginPath(); ctx.save();
+      ctx.translate(x, y); ctx.rotate(angle * Math.PI/180);
+      ctx.moveTo(0,0); ctx.lineTo(0, -len);
+      ctx.strokeStyle = `hsla(${160 + len}, 100%, 50%, 0.6)`;
+      ctx.stroke();
+      if(len < 8) { ctx.restore(); return; }
+      draw(0, -len, len*0.75, -20); draw(0, -len, len*0.75, 20);
+      ctx.restore();
+    };
+    draw(w/2, h-5, 40, 0);
+  })();
+
+  // 3. Partículas
+  (() => {
+    const {ctx, w, h} = setup('c3');
+    for(let i=0; i<40; i++) {
+      ctx.beginPath();
+      ctx.arc(Math.random()*w, Math.random()*h, Math.random()*3, 0, Math.PI*2);
+      ctx.fillStyle = '#00bcff'; ctx.fill();
+      if(Math.random() > 0.5) {
+        ctx.beginPath();
+        ctx.moveTo(Math.random()*w, Math.random()*h);
+        ctx.lineTo(Math.random()*w, Math.random()*h);
+        ctx.strokeStyle = '#1f2937'; ctx.stroke();
+      }
+    }
+  })();
+
+  // 4. Red Neuronal
+  (() => {
+    const {ctx, w, h} = setup('c4');
+    const layers = [3, 4, 2];
+    const spacingX = w / (layers.length + 1);
+    layers.forEach((nodes, i) => {
+      const x = spacingX * (i + 1);
+      const spacingY = h / (nodes + 1);
+      for(let j=0; j<nodes; j++) {
+        const y = spacingY * (j + 1);
+        // Draw connections
+        if(i < layers.length - 1) {
+          const nextNodes = layers[i+1];
+          const nextSpacingY = h / (nextNodes + 1);
+          for(let k=0; k<nextNodes; k++) {
+            ctx.beginPath(); ctx.moveTo(x, y);
+            ctx.lineTo(spacingX * (i+2), nextSpacingY * (k+1));
+            ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.stroke();
+          }
+        }
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI*2);
+        ctx.fillStyle = i === 0 ? '#f0abfc' : '#00ffaa'; ctx.fill();
+      }
+    });
+  })();
+
+  // 5. Perlin Noise (Simulado)
+  (() => {
+    const {ctx, w, h} = setup('c5');
+    ctx.beginPath(); ctx.moveTo(0, h/2);
+    for(let i=0; i<w; i++) {
+      const y = h/2 + Math.sin(i*0.05) * 10 + Math.sin(i*0.1) * 5;
+      ctx.lineTo(i, y);
+    }
+    ctx.lineTo(w, h); ctx.lineTo(0, h);
+    ctx.fillStyle = 'rgba(0, 188, 255, 0.2)'; ctx.fill();
+    ctx.strokeStyle = '#00bcff'; ctx.stroke();
+  })();
+
+  // 6. Matrix Stream
+  (() => {
+    const {ctx, w, h} = setup('c6');
+    ctx.fillStyle = '#00ffaa'; ctx.font = '8px monospace';
+    for(let i=0; i<15; i++) {
+      const tx = Math.random() * w;
+      for(let j=0; j<10; j++) {
+        ctx.globalAlpha = 1 - (j*0.1);
+        ctx.fillText(Math.floor(Math.random()*9), tx, (j*10) + 20);
+      }
+    }
+  })();
+</script>
+</body>
+</html>
